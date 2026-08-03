@@ -14,7 +14,6 @@ export type AppSchema = typeof schema
 export type AppDrizzle = BetterSQLite3Database<AppSchema>
 
 let sqlite3Drizzle: AppDrizzle | undefined
-let archiveDrizzle: AppDrizzle | undefined
 
 /** 主业务库 `.data/db.sqlite3`（users / article） */
 export function useSqlite3Drizzle(): AppDrizzle {
@@ -22,12 +21,4 @@ export function useSqlite3Drizzle(): AppDrizzle {
         sqlite3Drizzle = drizzleForSqlite(useDatabase('sqlite3').getInstance(), { schema }) as AppDrizzle
     }
     return sqlite3Drizzle
-}
-
-/** 归档库 `.archive/db.sqlite3` */
-export function useArchiveDrizzle(): AppDrizzle {
-    if (!archiveDrizzle) {
-        archiveDrizzle = drizzleForSqlite(useDatabase('archiveDB').getInstance(), { schema }) as AppDrizzle
-    }
-    return archiveDrizzle
 }

@@ -1,6 +1,6 @@
 import type { ArchiveType } from '~server/types'
 import { count, desc, eq, like } from 'drizzle-orm'
-import { useArchiveDrizzle } from '~server/db/client'
+import { useSqlite3Drizzle } from '~server/db/client'
 import { archive } from '~server/db/schema'
 import { buildPageMeta, parsePageQuery } from '~server/utils/pagination'
 
@@ -8,7 +8,7 @@ import { buildPageMeta, parsePageQuery } from '~server/utils/pagination'
  * 分页查询归档列表
  */
 export function listArchives(query: { page?: number, pageSize?: number, category?: string }) {
-    const db = useArchiveDrizzle()
+    const db = useSqlite3Drizzle()
     const { page, pageSize, offset } = parsePageQuery(query)
     const { category } = query
 
@@ -35,6 +35,6 @@ export function listArchives(query: { page?: number, pageSize?: number, category
  * 按 ID 查询归档详情
  */
 export function getArchiveById(id: number) {
-    const db = useArchiveDrizzle()
+    const db = useSqlite3Drizzle()
     return db.select().from(archive).where(eq(archive.c_id, id)).get() as ArchiveType | undefined
 }

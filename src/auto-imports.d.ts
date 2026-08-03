@@ -642,9 +642,7 @@ declare module 'vue' {
     readonly resolveComponent: UnwrapRef<typeof import('vue')['resolveComponent']>
     readonly routerKey: UnwrapRef<typeof import('./composables/provide')['routerKey']>
     readonly sanitizeHtml: UnwrapRef<typeof import('./utils/sanitize')['sanitizeHtml']>
-    readonly scrollToComment: UnwrapRef<typeof import('./utils/index')['scrollToComment']>
     readonly scrollToElement: UnwrapRef<typeof import('./utils/index')['scrollToElement']>
-    readonly scrollToNav: UnwrapRef<typeof import('./utils/index')['scrollToNav']>
     readonly setClientInstanceProperties: UnwrapRef<typeof import('./composables/asyncData')['setClientInstanceProperties']>
     readonly setMenuActive: UnwrapRef<typeof import('./composables/emitter')['setMenuActive']>
     readonly setupPinia: UnwrapRef<typeof import('./stores/index')['setupPinia']>

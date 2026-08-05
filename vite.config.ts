@@ -10,11 +10,11 @@ import UnoCSS from 'unocss/vite'
 import { defineConfig, loadEnv } from 'vite'
 import Inspect from 'vite-plugin-inspect'
 
-import { useSSR } from './src/config'
-import Build from './vite.config.build'
-import Components from './vite.config.components'
-import Css from './vite.config.css'
-import Macros from './vite.config.macros'
+import { useSSR } from './src/config/index.ts'
+import Build from './vite.config.build.ts'
+import Components from './vite.config.components.ts'
+import Css from './vite.config.css.ts'
+import Macros from './vite.config.macros.ts'
 
 export default defineConfig(({ mode, isSsrBuild }: ConfigEnv) => {
     // events.EventEmitter.defaultMaxListeners = 0

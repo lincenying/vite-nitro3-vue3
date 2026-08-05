@@ -33,7 +33,7 @@ const { ctx } = useGlobal()
 const userStore = useUserStore()
 const router = useRouter()
 
-const [loading, toggleLoading] = useToggle(false)
+const [loading, toggleLoading] = useToggle<boolean>(false)
 
 const form = reactive({
     name: '',

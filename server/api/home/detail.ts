@@ -1,24 +1,16 @@
 import { defineEventHandler, getQuery } from 'h3'
-import Mock from 'mockjs'
+import { getProductDetail } from '~server/services/product.service'
+import { fail, success } from '~server/utils/response'
 
 export default defineEventHandler(async (event) => {
-    const { id } = getQuery<{ id: string }>(event)
-    const template = {
-        id,
-        title: '@ctitle(10, 20)',
-        author: '@cname',
-        date: '@date("yyyy-MM-dd")',
-        category: '@ctitle(3, 5)',
-        category_id: '@integer(1, 1000)',
-        intro: '@cparagraph(10, 15)',
-        content: '<p>@cparagraph(10, 15)</p><p>@cparagraph(10, 15)</p><p>@cparagraph(10, 15)</p>',
-        imgUrl: '@image("800x400", "#4A7BF7", "#FFF", "png", "img")',
-        views: '@integer(100, 1000)',
+    const { id } = getQuery<{ id?: string }>(event)
+    const productId = Number(id)
+    if (!Number.isInteger(productId) || productId <= 0) {
+        return fail(400, '无效的产品 ID')
     }
-    const data = Mock.mock(template)
-    return {
-        code: 200,
-        message: 'ok',
-        data,
+    const data = getProductDetail(productId)
+    if (!data) {
+        return fail(404, '产品不存在')
     }
+    return success(data)
 })

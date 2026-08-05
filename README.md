@@ -92,8 +92,6 @@ vite-nitro3-vue3/
 │   │   ├── comment/          # 评论相关 API
 │   │   ├── home/             # 首页相关 API
 │   │   ├── news/             # 新闻相关 API
-│   │   ├── sqlite/           # SQLite 示例 API
-│   │   ├── sqlite3/          # SQLite3 + Drizzle ORM API
 │   │   ├── user/             # 用户登录 API
 │   │   ├── info.ts           # 服务信息 API
 │   │   └── upload.ts         # 文件上传 API

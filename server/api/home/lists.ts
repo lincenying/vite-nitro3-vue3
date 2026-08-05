@@ -1,33 +1,15 @@
 import type { ListPageType } from '~server/types'
 import { defineEventHandler, getQuery, setCookie } from 'h3'
-import Mock from 'mockjs'
-import { getRandomValue } from '~server/utils'
-import { imgUrl } from '~server/utils/img'
+import { listProducts } from '~server/services/product.service'
+import { parsePageQuery } from '~server/utils/pagination'
+import { success } from '~server/utils/response'
 
 export default defineEventHandler(async (event) => {
-    let { page, pageSize } = getQuery<ListPageType>(event)
-    page ||= 1
-    pageSize ||= 12
-    const template = {
-        list: Array.from({ length: pageSize }, (_, index) => ({
-            id: (page - 1) * pageSize + index + 1,
-            category: '@natural(1, 6)',
-            imgUrl: getRandomValue(imgUrl),
-            title: '@ctitle(7, 20)',
-            date: '@date("yyyy-MM-dd")',
-            tag: Array.from({ length: 3 }).fill('@cword(3, 5)'),
-        })),
-        hasPrev: page > 1 ? 1 : 0,
-        hasNext: 1,
-        total: 100,
-        pageSize: Number(pageSize),
-        currPage: Number(page),
-    }
-    const data = Mock.mock(template)
+    const query = getQuery<ListPageType & { tag?: string }>(event)
+    const { page, pageSize } = parsePageQuery(query)
+    const category = typeof query.category === 'string' ? query.category : undefined
+    const tag = typeof query.tag === 'string' ? query.tag : undefined
+    const data = listProducts(page, pageSize, category, tag)
     setCookie(event, 'productlist', `${Date.now()},${Date.now()}`, { maxAge: 60 * 60 * 24 * 7 })
-    return {
-        code: 200,
-        message: 'ok',
-        data,
-    }
+    return success(data)
 })

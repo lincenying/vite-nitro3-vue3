@@ -4,7 +4,7 @@ import { eq } from 'drizzle-orm'
 import { defineEventHandler, HTTPError, readBody } from 'h3'
 
 import { useSqlite3Drizzle } from '~server/db/client'
-import { article } from '~server/db/schema'
+import { articles } from '~server/db/schema'
 
 export default defineEventHandler(async (event) => {
     const db = useSqlite3Drizzle()
@@ -31,12 +31,12 @@ export default defineEventHandler(async (event) => {
         })
     }
 
-    const run = db.update(article).set({
+    const run = db.update(articles).set({
         title,
         content,
         category,
         date,
-    }).where(eq(article.id, Number(id))).run()
+    }).where(eq(articles.id, Number(id))).run()
 
     const data: InsertSucces = {
         success: run.changes > 0,

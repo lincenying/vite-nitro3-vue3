@@ -13,13 +13,12 @@ const publicRoutes: Array<{ method?: string, path: string }> = [
     { path: '/api/cases/' },
     { path: '/api/faqs/' },
     { path: '/api/comment/lists' },
-    { path: '/api/sqlite3/article/detail' },
-    { path: '/api/sqlite3/article/lists' },
-    { path: '/api/sqlite3/article/related-recom' },
+    { method: 'POST', path: '/api/comment/post' },
+    { path: '/api/article/detail' },
+    { path: '/api/article/lists' },
+    { path: '/api/article/related-recom' },
     { path: '/api/archive/detail' },
     { path: '/api/archive/lists' },
-    { path: '/api/sqlite/detail' },
-    { path: '/api/sqlite/lists' },
 ]
 
 /**
@@ -43,10 +42,6 @@ export default defineEventHandler(async (event) => {
 
     if (!pathname.startsWith('/api/')) {
         return
-    }
-
-    if (pathname.startsWith('/api/sqlite/') && process.env.NODE_ENV === 'production') {
-        throw new HTTPError({ statusCode: 410, statusMessage: '该 API 已废弃，请使用 /api/sqlite3' })
     }
 
     if (isPublicRoute(method, pathname)) {

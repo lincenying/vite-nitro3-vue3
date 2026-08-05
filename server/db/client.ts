@@ -15,10 +15,10 @@ export type AppDrizzle = BetterSQLite3Database<AppSchema>
 
 let sqlite3Drizzle: AppDrizzle | undefined
 
-/** 主业务库 `.data/db.sqlite3`（users / article） */
+/** 主业务库 `.data/db.sqlite3`（users / article / products / news / cases / faqs / comments） */
 export function useSqlite3Drizzle(): AppDrizzle {
     if (!sqlite3Drizzle) {
-        sqlite3Drizzle = drizzleForSqlite(useDatabase('sqlite3').getInstance(), { schema }) as AppDrizzle
+        sqlite3Drizzle = drizzleForSqlite(useDatabase('default').getInstance(), { schema }) as AppDrizzle
     }
     return sqlite3Drizzle
 }

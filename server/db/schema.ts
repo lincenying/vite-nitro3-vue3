@@ -1,12 +1,18 @@
 import type { InferSelectModel } from 'drizzle-orm'
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 
-/** 与 `server/api/sqlite3/init.ts` 中 DDL 一致 */
+/** 用户表（演示用户 + 迁移后字段） */
 export const users = sqliteTable('users', {
     id: integer('id').primaryKey({ autoIncrement: true }),
+    name: text('name').notNull().unique(),
+    password: text('password').notNull().default(''),
+    nickName: text('nick_name').notNull().default(''),
+    role: text('role').notNull().default(''),
+    isAdmin: integer('is_admin').notNull().default(0),
+    token: text('token').notNull().default(''),
     userid: text('userid'),
-    firstName: text('firstName'),
-    lastName: text('lastName'),
+    firstName: text('first_name'),
+    lastName: text('last_name'),
     email: text('email'),
 })
 
@@ -20,9 +26,7 @@ export const authUsers = sqliteTable('auth_users', {
     isAdmin: integer('is_admin').default(0),
 })
 
-export type AuthUserRow = InferSelectModel<typeof authUsers>
-
-export const article = sqliteTable('article', {
+export const articles = sqliteTable('articles', {
     id: integer('id').primaryKey({ autoIncrement: true }),
     title: text('title'),
     content: text('content'),
@@ -31,10 +35,9 @@ export const article = sqliteTable('article', {
     views: integer('views'),
     date: text('date'),
 }, table => [
-    index('article_views_idx').on(table.views),
+    index('articles_views_idx').on(table.views),
 ])
 
-/** 归档库 `.archive/db.sqlite3` 中的 `archive` 表 */
 export const archive = sqliteTable('archive', {
     c_id: integer('c_id').primaryKey({ autoIncrement: true }),
     c_title: text('c_title'),
@@ -67,6 +70,91 @@ export const archive = sqliteTable('archive', {
     c_spider: integer('c_spider'),
 })
 
+/** 产品分类表 */
+export const categories = sqliteTable('categories', {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    title: text('title').notNull(),
+})
+
+/** 产品（home）表 */
+export const products = sqliteTable('products', {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    title: text('title').notNull(),
+    author: text('author').notNull(),
+    date: text('date').notNull(),
+    category: text('category').notNull(),
+    categoryId: integer('category_id').notNull().references(() => categories.id),
+    intro: text('intro').notNull(),
+    content: text('content').notNull(),
+    imgUrl: text('img_url').notNull(),
+    views: integer('views').notNull().default(0),
+    tags: text('tags').notNull().default('[]'),
+})
+
+/** 新闻表 */
+export const news = sqliteTable('news', {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    title: text('title').notNull(),
+    author: text('author').notNull(),
+    date: text('date').notNull(),
+    category: text('category').notNull(),
+    categoryId: integer('category_id').notNull().default(0),
+    intro: text('intro').notNull(),
+    content: text('content').notNull(),
+    imgUrl: text('img_url').notNull(),
+    views: integer('views').notNull().default(0),
+})
+
+/** 案例表 */
+export const cases = sqliteTable('cases', {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    title: text('title').notNull(),
+    author: text('author').notNull(),
+    date: text('date').notNull(),
+    category: text('category').notNull(),
+    categoryId: integer('category_id').notNull().default(0),
+    intro: text('intro').notNull(),
+    content: text('content').notNull(),
+    imgUrl: text('img_url').notNull(),
+    views: integer('views').notNull().default(0),
+})
+
+/** FAQ 表 */
+export const faqs = sqliteTable('faqs', {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    title: text('title').notNull(),
+    author: text('author').notNull(),
+    date: text('date').notNull(),
+    category: text('category').notNull(),
+    categoryId: integer('category_id').notNull().default(0),
+    intro: text('intro').notNull(),
+    content: text('content').notNull(),
+    imgUrl: text('img_url').notNull(),
+    views: integer('views').notNull().default(0),
+})
+
+/** 评论内容类型（库内存储） */
+export type CommentContentType = 'product' | 'case' | 'news' | 'faq' | 'articles'
+
+/** 评论表（多态关联） */
+export const comments = sqliteTable('comments', {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    contentType: text('content_type').notNull().$type<CommentContentType>(),
+    contentId: integer('content_id').notNull(),
+    parentId: integer('parent_id'),
+    userName: text('user_name').notNull(),
+    avatar: text('avatar').notNull(),
+    date: text('date').notNull(),
+    body: text('body').notNull(),
+})
+
 export type UserRow = InferSelectModel<typeof users>
-export type ArticleRow = InferSelectModel<typeof article>
+export type ArticleRow = InferSelectModel<typeof articles>
+export type AuthUserRow = InferSelectModel<typeof authUsers>
 export type ArchiveRow = InferSelectModel<typeof archive>
+export type CategoryRow = InferSelectModel<typeof categories>
+export type ProductRow = InferSelectModel<typeof products>
+export type NewsRow = InferSelectModel<typeof news>
+export type CaseRow = InferSelectModel<typeof cases>
+export type FaqRow = InferSelectModel<typeof faqs>
+export type CommentRow = InferSelectModel<typeof comments>

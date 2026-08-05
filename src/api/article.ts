@@ -3,17 +3,17 @@ import type { ArticleType } from '~/types/article.types'
 import type { ListType } from '~/types/global.types'
 
 export function fetchArticleList(api: ApiType, payload: IListPayload) {
-    return api.get<ListType<ArticleType>>('/sqlite3/article/lists', payload)
+    return api.get<ListType<ArticleType>>('/article/lists', payload)
 }
 
 export function fetchArticleDetail(api: ApiType, id: string) {
-    return api.get<ArticleType>('/sqlite3/article/detail', { id })
+    return api.get<ArticleType>('/article/detail', { id })
 }
 
 export function fetchArticleRecommend(api: ApiType) {
-    return api.get<ArticleType[]>('/sqlite3/article/recommend')
+    return api.get<ArticleType[]>('/article/recommend')
 }
 
 export function fetchArticleRelatedRecom(api: ApiType) {
-    return api.get<ArticleType[]>('/sqlite3/article/related-recom')
+    return api.get<ArticleType[]>('/article/related-recom')
 }

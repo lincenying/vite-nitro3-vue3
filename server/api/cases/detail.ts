@@ -1,24 +1,16 @@
 import { defineEventHandler, getQuery } from 'h3'
-import Mock from 'mockjs'
+import { getCaseDetail } from '~server/services/case.service'
+import { fail, success } from '~server/utils/response'
 
 export default defineEventHandler(async (event) => {
-    const { id } = getQuery<{ id: string }>(event)
-    const template = {
-        id,
-        title: '@ctitle(10, 20)',
-        author: '@cname',
-        date: '@date("yyyy-MM-dd")',
-        category: '@ctitle(3, 5)',
-        category_id: '@integer(1, 1000)',
-        intro: '@cparagraph(10, 15)',
-        content: '<p>@cparagraph(10, 15)</p><p>@cparagraph(10, 15)</p>',
-        imgUrl: '@image("800x400", "#4A7BF7", "#FFF", "png", "img")',
-        views: '@integer(100, 1000)',
+    const { id } = getQuery<{ id?: string }>(event)
+    const caseId = Number(id)
+    if (!Number.isInteger(caseId) || caseId <= 0) {
+        return fail(400, '无效的案例 ID')
     }
-    const data = Mock.mock(template)
-    return {
-        code: 200,
-        message: 'ok',
-        data,
+    const data = getCaseDetail(caseId)
+    if (!data) {
+        return fail(404, '案例不存在')
     }
+    return success(data)
 })

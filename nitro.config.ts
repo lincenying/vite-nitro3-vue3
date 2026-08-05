@@ -41,7 +41,7 @@ export default defineNitroConfig({
             swr: false,
         },
         '/api/archive/lists': { swr: 300 },
-        '/api/sqlite3/article/related-recom': { swr: 600 },
+        '/api/article/related-recom': { swr: 600 },
     },
     // 开启本地文件K/V存储
     storage: {
@@ -58,26 +58,10 @@ export default defineNitroConfig({
     database: {
         // 配置SQLite数据库
         default: {
-            connector: 'sqlite',
-            options: {
-                // 相对项目根目录
-                path: './.data/db.sqlite',
-                name: 'db',
-            },
-        },
-        sqlite3: {
             connector: sqliteConnector,
             options: {
                 // 相对项目根目录
                 path: './.data/db.sqlite3',
-                name: 'db',
-            },
-        },
-        archiveDB: {
-            connector: sqliteConnector,
-            options: {
-                // 相对项目根目录
-                path: './.archive/db.sqlite3',
                 name: 'db',
             },
         },

@@ -89,7 +89,7 @@ function onSubmit() {
 }
 // 新增提交事件
 async function addForm(body: object) {
-    const { code } = await $api.post('/sqlite3/article/add', body)
+    const { code } = await $api.post('/article/add', body)
     if (code === 200) {
         ElMessage({
             type: 'success',
@@ -101,7 +101,7 @@ async function addForm(body: object) {
 }
 // 编辑提交事件
 async function updateForm(body: object) {
-    const { code } = await $api.post('/sqlite3/article/edit', body)
+    const { code } = await $api.post('/article/edit', body)
     if (code === 200) {
         ElMessage({
             type: 'success',

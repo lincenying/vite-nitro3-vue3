@@ -1,10 +1,7 @@
 import { defineEventHandler } from 'h3'
-import { createMockRelatedRecom } from '~server/utils/mock-related-recom'
+import { listFaqRelated } from '~server/services/faq.service'
+import { success } from '~server/utils/response'
 
 export default defineEventHandler(async () => {
-    return {
-        code: 200,
-        message: 'ok',
-        data: createMockRelatedRecom(),
-    }
+    return success(listFaqRelated())
 })

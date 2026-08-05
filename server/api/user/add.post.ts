@@ -22,8 +22,15 @@ export default defineEventHandler(async (event) => {
     }
 
     const userId = String(Math.round(Math.random() * 10_000))
+    const name = `user_${userId}`
 
     const run = db.insert(users).values({
+        name,
+        password: '123456',
+        nickName: `${firstName}${lastName}`,
+        role: '普通用户',
+        isAdmin: 0,
+        token: name,
         userid: userId,
         firstName,
         lastName,

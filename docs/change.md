@@ -1,3 +1,19 @@
+## 2026-08-05 15:59:53
+
+### 迁移真实 DB API，替换 home/news/cases/faqs/comment Mock
+
+- 扩展 `server/db/schema.ts`：新增 categories / products / news / cases / faqs / comments 表定义，同步 users 表为迁移后结构
+- 新增 content/product/news/case/faq/comment services，基于 Drizzle 读取已迁移数据
+- 将 `/api/home|news|cases|faqs|comment` Mock 接口替换为真实数据库查询
+- 新增 `utils/response.ts`，扩展 `pagination.ts` 的 `buildPageResult`
+- 评论类型兼容前端 `cases`/`faqs` 与库内 `case`/`faq`；`/api/comment/post` 加入鉴权白名单
+- 同步 `db/init.ts` users DDL 与 `sqlite3/user/add` 插入逻辑
+- 删除 `create-mock-list-handler` / `mock-related-recom` 工具
+
+**Commit:** feat: 将内容类 Mock API 替换为真实数据库接口
+
+---
+
 ## 2026-07-09 11:42:45
 
 ### 修复 TypeScript 6 baseUrl 弃用报错

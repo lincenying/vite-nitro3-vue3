@@ -5,7 +5,7 @@ import { defineEventHandler, HTTPError, readBody } from 'h3'
 
 import { useSqlite3Drizzle } from '~server/db/client'
 import { mapArticleRow } from '~server/db/maps'
-import { article } from '~server/db/schema'
+import { articles } from '~server/db/schema'
 
 export default defineEventHandler(async (event) => {
     const db = useSqlite3Drizzle()
@@ -24,7 +24,7 @@ export default defineEventHandler(async (event) => {
         })
     }
 
-    const run = db.insert(article).values({
+    const run = db.insert(articles).values({
         title,
         content,
         author: '央视网',
@@ -39,7 +39,7 @@ export default defineEventHandler(async (event) => {
         changes: run.changes,
     }
 
-    const row = db.select().from(article).where(eq(article.id, Number(run.lastInsertRowid))).get()
+    const row = db.select().from(articles).where(eq(articles.id, Number(run.lastInsertRowid))).get()
     const data = row ? mapArticleRow(row) : undefined
 
     return {

@@ -1,7 +1,11 @@
-import { createMockListHandler } from '~server/utils/create-mock-list-handler'
+import type { ListPageType } from '~server/types'
+import { defineEventHandler, getQuery } from 'h3'
+import { listCases } from '~server/services/case.service'
+import { parsePageQuery } from '~server/utils/pagination'
+import { success } from '~server/utils/response'
 
-export default createMockListHandler({
-    title: '@ctitle(7, 20)',
-    date: '@date("yyyy-MM-dd")',
-    intro: '@cparagraph(10, 15)',
-}, 12, 'imgUrl')
+export default defineEventHandler(async (event) => {
+    const query = getQuery<ListPageType>(event)
+    const { page, pageSize } = parsePageQuery(query)
+    return success(listCases(page, pageSize))
+})

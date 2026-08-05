@@ -16,10 +16,16 @@ const createAuthUsersTable = sql.raw(`
 const createUsersTable = sql.raw(`
     CREATE TABLE IF NOT EXISTS users (
         "id" INTEGER PRIMARY KEY AUTOINCREMENT,
-        "userid" VARCHAR(10),
-        "firstName" VARCHAR(50),
-        "lastName" VARCHAR(50),
-        "email" VARCHAR(50)
+        "name" TEXT NOT NULL UNIQUE,
+        "password" TEXT NOT NULL DEFAULT '',
+        "nick_name" TEXT NOT NULL DEFAULT '',
+        "role" TEXT NOT NULL DEFAULT '',
+        "is_admin" INTEGER NOT NULL DEFAULT 0,
+        "token" TEXT NOT NULL DEFAULT '',
+        "userid" TEXT,
+        "first_name" TEXT,
+        "last_name" TEXT,
+        "email" TEXT
     )`)
 
 const createArticleTable = sql.raw(`

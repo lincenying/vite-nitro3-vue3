@@ -1,5 +1,5 @@
 import type { InferSelectModel } from 'drizzle-orm'
-import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core'
+import { index, integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core'
 
 /** 用户表（演示用户 + 迁移后字段） */
 export const users = sqliteTable('users', {
@@ -24,7 +24,9 @@ export const authUsers = sqliteTable('auth_users', {
     nickName: text('nickName'),
     role: text('role'),
     isAdmin: integer('is_admin').default(0),
-})
+}, table => [
+    uniqueIndex('auth_users_name_uidx').on(table.name),
+])
 
 export const articles = sqliteTable('articles', {
     id: integer('id').primaryKey({ autoIncrement: true }),
@@ -89,7 +91,9 @@ export const products = sqliteTable('products', {
     imgUrl: text('img_url').notNull(),
     views: integer('views').notNull().default(0),
     tags: text('tags').notNull().default('[]'),
-})
+}, table => [
+    index('products_category_views_idx').on(table.categoryId, table.views),
+])
 
 /** 新闻表 */
 export const news = sqliteTable('news', {
@@ -103,7 +107,9 @@ export const news = sqliteTable('news', {
     content: text('content').notNull(),
     imgUrl: text('img_url').notNull(),
     views: integer('views').notNull().default(0),
-})
+}, table => [
+    index('news_category_views_idx').on(table.categoryId, table.views),
+])
 
 /** 案例表 */
 export const cases = sqliteTable('cases', {
@@ -117,7 +123,9 @@ export const cases = sqliteTable('cases', {
     content: text('content').notNull(),
     imgUrl: text('img_url').notNull(),
     views: integer('views').notNull().default(0),
-})
+}, table => [
+    index('cases_category_views_idx').on(table.categoryId, table.views),
+])
 
 /** FAQ 表 */
 export const faqs = sqliteTable('faqs', {
@@ -131,7 +139,9 @@ export const faqs = sqliteTable('faqs', {
     content: text('content').notNull(),
     imgUrl: text('img_url').notNull(),
     views: integer('views').notNull().default(0),
-})
+}, table => [
+    index('faqs_category_views_idx').on(table.categoryId, table.views),
+])
 
 /** 评论内容类型（库内存储） */
 export type CommentContentType = 'product' | 'case' | 'news' | 'faq' | 'articles'
@@ -146,7 +156,10 @@ export const comments = sqliteTable('comments', {
     avatar: text('avatar').notNull(),
     date: text('date').notNull(),
     body: text('body').notNull(),
-})
+}, table => [
+    index('comments_content_parent_idx').on(table.contentType, table.contentId, table.parentId),
+    index('comments_parent_id_idx').on(table.parentId),
+])
 
 export type UserRow = InferSelectModel<typeof users>
 export type ArticleRow = InferSelectModel<typeof articles>

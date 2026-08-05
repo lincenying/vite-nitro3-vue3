@@ -39,7 +39,31 @@ const createArticleTable = sql.raw(`
         "date" VARCHAR(20)
     )`)
 
+/** 按真实查询路径补齐索引（IF NOT EXISTS，兼容已迁移库） */
+const ensureIndexes = [
+    sql.raw('CREATE UNIQUE INDEX IF NOT EXISTS auth_users_name_uidx ON auth_users ("name")'),
+    sql.raw('CREATE INDEX IF NOT EXISTS articles_views_idx ON articles ("views")'),
+    sql.raw('CREATE INDEX IF NOT EXISTS products_category_views_idx ON products ("category_id", "views")'),
+    sql.raw('CREATE INDEX IF NOT EXISTS news_category_views_idx ON news ("category_id", "views")'),
+    sql.raw('CREATE INDEX IF NOT EXISTS cases_category_views_idx ON cases ("category_id", "views")'),
+    sql.raw('CREATE INDEX IF NOT EXISTS faqs_category_views_idx ON faqs ("category_id", "views")'),
+    sql.raw('CREATE INDEX IF NOT EXISTS comments_content_parent_idx ON comments ("content_type", "content_id", "parent_id")'),
+    sql.raw('CREATE INDEX IF NOT EXISTS comments_parent_id_idx ON comments ("parent_id")'),
+]
+
 let initialized = false
+
+/**
+ * 安全执行 DDL：表不存在时跳过对应索引，避免启动失败
+ */
+function runSafe(db: ReturnType<typeof useSqlite3Drizzle>, statement: ReturnType<typeof sql.raw>) {
+    try {
+        db.run(statement)
+    }
+    catch {
+        // 表尚未迁移到当前库时忽略
+    }
+}
 
 /**
  * 确保 sqlite3 主库表结构存在，并在无用户时写入默认账号
@@ -63,6 +87,9 @@ export function ensureSqlite3Database(options?: { reset?: boolean }) {
         for (const statement of resetStatements) {
             db.run(statement)
         }
+        for (const statement of ensureIndexes) {
+            runSafe(db, statement)
+        }
         seedAuthUsers()
         initialized = true
         return
@@ -71,6 +98,9 @@ export function ensureSqlite3Database(options?: { reset?: boolean }) {
     db.run(createAuthUsersTable)
     db.run(createUsersTable)
     db.run(createArticleTable)
+    for (const statement of ensureIndexes) {
+        runSafe(db, statement)
+    }
 
     const [{ total }] = db.select({ total: count() }).from(authUsers).all()
     if (total === 0) {

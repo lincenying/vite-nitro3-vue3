@@ -1,3 +1,14 @@
+## 2026-08-05 22:36:00
+
+### 按真实查询路径补齐 SQLite 索引
+
+- `schema.ts`：`auth_users.name` 唯一索引；内容表 `(category_id, views)`；评论表 `(content_type, content_id, parent_id)` 与 `parent_id`
+- `init.ts`：启动时 `CREATE INDEX IF NOT EXISTS`，表未迁移时安全跳过
+
+**Commit:** perf: 为登录、相关推荐与评论查询补齐复合索引
+
+---
+
 ## 2026-08-05 17:14:23
 
 ### 修复评论相关 TypeScript 类型错误

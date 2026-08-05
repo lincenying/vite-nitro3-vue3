@@ -10,7 +10,7 @@ interface ICommentPostBody {
 }
 
 export default defineEventHandler(async (event) => {
-    const body = await readBody<ICommentPostBody>(event)
+    const body = (await readBody<ICommentPostBody>(event)) ?? {}
     const contentType = typeof body.comment_type === 'string' ? normalizeCommentType(body.comment_type) : null
     const contentId = Number(body.comment_id)
     const user = typeof body.user === 'string' ? body.user.trim() : ''

@@ -1,3 +1,14 @@
+## 2026-08-05 17:14:23
+
+### 修复评论相关 TypeScript 类型错误
+
+- `comment/post.post.ts`：对 `readBody` 可能返回 `undefined` 做空对象兜底
+- `comment.service.ts`：将前端 `article` 映射为库内 `articles`，并补充 `articles` 别名
+
+**Commit:** fix: 修复评论接口 body 与 contentType 的 TS 类型错误
+
+---
+
 ## 2026-08-05 15:59:53
 
 ### 迁移真实 DB API，替换 home/news/cases/faqs/comment Mock

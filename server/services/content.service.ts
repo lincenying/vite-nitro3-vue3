@@ -1,6 +1,7 @@
+import type { cases, faqs, news } from '~server/db/schema'
 import { and, count, desc, eq, like } from 'drizzle-orm'
 import { useSqlite3Drizzle } from '~server/db/client'
-import { cases, faqs, news, products } from '~server/db/schema'
+import { products } from '~server/db/schema'
 import { buildPageResult, getOffset } from '~server/utils/pagination'
 
 export interface IContentDetail {

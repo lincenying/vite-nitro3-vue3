@@ -1,6 +1,6 @@
 import type { CommentContentType } from '~server/db/schema'
-import { and, asc, count, desc, eq, isNull } from 'drizzle-orm'
 import { UTC2Date } from '@lincy/utils'
+import { and, asc, count, desc, eq, isNull } from 'drizzle-orm'
 import { useSqlite3Drizzle } from '~server/db/client'
 import { comments } from '~server/db/schema'
 import { buildPageResult, getOffset } from '~server/utils/pagination'
@@ -11,7 +11,8 @@ const DEFAULT_AVATAR = 'https://cravatar.cn/avatar/f7043d902c520089b324569ba690e
 const COMMENT_TYPE_MAP: Record<string, CommentContentType> = {
     product: 'product',
     news: 'news',
-    article: 'article',
+    article: 'articles',
+    articles: 'articles',
     case: 'case',
     cases: 'case',
     faq: 'faq',

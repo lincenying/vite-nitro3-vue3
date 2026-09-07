@@ -1,3 +1,15 @@
+## 2026-09-07 14:40:38
+
+### 修复开发环境 Drizzle 初始化 SQLite 失败
+
+- db0 0.4.1 的 `getInstance()` 返回 Promise，与 Drizzle better-sqlite3 同步驱动不兼容
+- 在 `#sqlite-drizzle` 驱动中新增 `getSqliteNativeClient()`，直接打开 `.data/db.sqlite3`
+- `useSqlite3Drizzle()` 改为使用原生同步客户端，避免 `this.client.prepare is not a function`
+
+**Commit:** fix: 修复 db0 异步 getInstance 导致 Drizzle 初始化失败
+
+---
+
 ## 2026-09-07 14:32:14
 
 ### 移除 Nitro v3 已废弃的 prepare 脚本

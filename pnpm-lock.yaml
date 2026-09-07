@@ -303,6 +303,9 @@ catalogs:
       specifier: ^5.3.1
       version: 5.3.1
   types:
+    '@types/better-sqlite3':
+      specifier: ^9.6.0
+      version: 9.6.0
     '@types/markdown-it-link-attributes':
       specifier: ^3.0.5
       version: 3.0.5
@@ -358,7 +361,7 @@ importers:
         version: 3.4.15
       drizzle-orm:
         specifier: catalog:prod
-        version: 0.45.2(better-sqlite3@13.0.3)
+        version: 0.45.2(@types/better-sqlite3@9.6.0)(better-sqlite3@13.0.3)
       element-plus:
         specifier: catalog:prod
         version: 2.14.5(vue@3.5.42(typescript@6.0.3))
@@ -429,6 +432,9 @@ importers:
       '@mrhenry/polyfill-library':
         specifier: catalog:dev
         version: 5.2.1
+      '@types/better-sqlite3':
+        specifier: catalog:types
+        version: 9.6.0
       '@types/markdown-it-link-attributes':
         specifier: catalog:types
         version: 3.0.5
@@ -2407,6 +2413,9 @@ packages:
 
   '@tybys/wasm-util@0.10.3':
     resolution: {integrity: sha512-F3fo1MYrRJYL3zER0OUOmkutjr1Vp23m7OsSgp7nq4SP6OqX6C/56XFIPAl5bt3zaBRjmW7SGz3u/6LwFpYcOg==}
+
+  '@types/better-sqlite3@9.6.0':
+    resolution: {integrity: sha512-ZEEwBSgMu7GYJOynoagg5X9JbxfL6dTJDsgViJIqh67jV44kyOr9RXfmFjLK5rzC4MWssP06t9hu/JwGDnUbCg==}
 
   '@types/debug@4.1.12':
     resolution: {integrity: sha512-vIChWdVG3LG1SMxEvI/AK+FWJthlrqlTu7fbrlywTkkaONwk/UAGaULXRlf8vkzFBLVm0zkMdCquhL5aOjhXPQ==}
@@ -7680,6 +7689,10 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
+  '@types/better-sqlite3@9.6.0':
+    dependencies:
+      '@types/node': 26.4.1
+
   '@types/debug@4.1.12':
     dependencies:
       '@types/ms': 2.1.0
@@ -9053,8 +9066,9 @@ snapshots:
       esbuild: 0.25.12
       tsx: 4.22.4
 
-  drizzle-orm@0.45.2(better-sqlite3@13.0.3):
+  drizzle-orm@0.45.2(@types/better-sqlite3@9.6.0)(better-sqlite3@13.0.3):
     optionalDependencies:
+      '@types/better-sqlite3': 9.6.0
       better-sqlite3: 13.0.3
 
   dunder-proto@1.0.1:

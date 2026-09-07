@@ -56,6 +56,7 @@
     "@lincy/stylelint-config": "catalog:lint",
     "@lincy/unocss-base-config": "catalog:dev",
     "@mrhenry/polyfill-library": "catalog:dev",
+    "@types/better-sqlite3": "catalog:types",
     "@types/markdown-it-link-attributes": "catalog:types",
     "@types/mockjs": "catalog:types",
     "@types/node": "catalog:types",

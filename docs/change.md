@@ -1,3 +1,14 @@
+## 2026-09-07 14:47:25
+
+### 修复 Bun SQLite 驱动 TypeScript 类型缺失
+
+- 新增 `server/db/drivers/sqlite.bun.d.ts`，为 `bun:sqlite` 提供模块声明
+- 将 `sqlite.bun.ts` 重新纳入 `tsconfig.server.json` 类型检查范围
+
+**Commit:** fix: 补充 bun:sqlite 模块类型声明
+
+---
+
 ## 2026-09-07 14:40:38
 
 ### 修复开发环境 Drizzle 初始化 SQLite 失败

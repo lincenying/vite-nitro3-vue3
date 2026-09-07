@@ -1,3 +1,5 @@
+/// <reference path="./sqlite.bun.d.ts" />
+
 import type { Database } from 'bun:sqlite'
 import type { BunSQLiteDatabase } from 'drizzle-orm/bun-sqlite'
 import { mkdirSync } from 'node:fs'
@@ -25,5 +27,5 @@ export function drizzleForSqlite<TSchema extends Record<string, unknown>>(
     client: unknown,
     config: { schema: TSchema },
 ): BunSQLiteDatabase<TSchema> {
-    return drizzle(client as Parameters<typeof drizzle>[0], config)
+    return drizzle(client as never, config)
 }

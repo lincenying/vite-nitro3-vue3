@@ -33,7 +33,6 @@
     "./node_modules",
     "./dist/**/*",
     "./public/**/*",
-    "./src/**/*",
-    "./server/db/drivers/sqlite.bun.ts"
+    "./src/**/*"
   ]
 }

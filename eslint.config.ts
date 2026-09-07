@@ -7,11 +7,24 @@ const autoImport = JSON.parse(
 
 const config = lincy(
     {
+        antislop: {
+            overrides: {
+                'slop/prefer-jsdoc': 'off',
+            },
+        },
         formatters: {
             css: false,
             graphql: true,
             html: true,
             markdown: true,
+        },
+        vue: {
+            sfcBlocks: {
+                blocks: {
+                    // CSS 由 Stylelint 处理；抽取 style 块会被 JS 解析器误读成 Unexpected token .
+                    styles: false,
+                },
+            },
         },
         toml: false,
         pnpm: true,

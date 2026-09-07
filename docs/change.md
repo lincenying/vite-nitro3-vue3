@@ -1,3 +1,14 @@
+## 2026-09-07 14:32:14
+
+### 移除 Nitro v3 已废弃的 prepare 脚本
+
+- 删除 `package.json` 中 `prepare: nitro prepare`（Nitro v3 CLI 不再提供 `prepare` 命令）
+- 清理 `tsconfig` 中已废弃的 `#imports` / `.nitro/types` 路径配置（v3 已移除 auto-imports）
+
+**Commit:** fix: 移除 Nitro v3 不支持的 prepare 生命周期脚本
+
+---
+
 ## 2026-08-05 22:36:00
 
 ### 按真实查询路径补齐 SQLite 索引

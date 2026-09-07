@@ -6,12 +6,7 @@
             </el-form-item>
             <el-form-item label="分类：" prop="category">
                 <el-select v-model="form.category" placeholder="请选择分类" clearable>
-                    <el-option
-                        v-for="item in options"
-                        :key="item.value"
-                        :label="item.label"
-                        :value="item.value"
-                    />
+                    <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value" />
                 </el-select>
             </el-form-item>
             <el-form-item label="内容：" prop="content">
@@ -115,3 +110,9 @@ function onUpdate(payload: boolean) {
     modelValue.value = payload
 }
 </script>
+
+<style lang="scss" scoped>
+.mr-30px {
+    margin-right: 30px;
+}
+</style>

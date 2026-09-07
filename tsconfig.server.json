@@ -8,7 +8,6 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "paths": {
-      "#imports": ["./.nitro/types/nitro-imports"],
       "#sqlite-drizzle": ["./server/db/drivers/sqlite.node.ts"],
       "~/*": ["./src/*"],
       "@/*": ["./src/*"],
@@ -29,7 +28,7 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true
   },
-  "include": ["server/**/*.ts", ".nitro/types/*.ts"],
+  "include": ["server/**/*.ts"],
   "exclude": [
     "./node_modules",
     "./dist/**/*",

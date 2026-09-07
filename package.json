@@ -3,12 +3,11 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "packageManager": "pnpm@11.20.0",
+  "packageManager": "pnpm@12.3.4",
   "engines": {
     "node": ">=22.0.0"
   },
   "scripts": {
-    "prepare": "nitro prepare",
     "serve": "cross-env PORT=18422 vite dev",
     "preview": "cross-env PORT=8422 HOST=127.0.0.1 node .output/server/index.mjs",
     "build": "vite build",
@@ -74,6 +73,8 @@
     "drizzle-kit": "catalog:prod",
     "eslint": "catalog:lint",
     "eslint-plugin-format": "catalog:lint",
+    "eslint-plugin-slop": "catalog:lint",
+    "eslint-plugin-sonarjs": "catalog:lint",
     "jiti": "catalog:dev",
     "mockjs": "catalog:dev",
     "nitro": "catalog:dev",

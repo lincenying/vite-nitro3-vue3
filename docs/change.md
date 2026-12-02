@@ -1,3 +1,13 @@
+## 2026-12-02 16:02:40
+
+### 替换已弃用的 defineNitroConfig
+
+- `nitro.config.ts` 改为从 `nitro` 导入 `defineConfig`，替代已弃用的 `defineNitroConfig`
+
+**Commit:** refactor: 使用 defineConfig 替代已弃用的 defineNitroConfig
+
+---
+
 ## 2026-09-07 14:47:25
 
 ### 修复 Bun SQLite 驱动 TypeScript 类型缺失

@@ -2,7 +2,7 @@ import type { NitroConfig } from 'nitro/types'
 import path from 'node:path'
 
 import process from 'node:process'
-import { defineNitroConfig } from 'nitro/config'
+import { defineConfig } from 'nitro'
 
 const proxyDomain = process.env.NITRO_HOST_API_URL || 'https://php.mmxiaowu.com'
 
@@ -19,7 +19,7 @@ const sqliteDrizzleDriver = path.join(
     nitroPreset === 'bun' ? 'server/db/drivers/sqlite.bun.ts' : 'server/db/drivers/sqlite.node.ts',
 )
 
-export default defineNitroConfig({
+export default defineConfig({
     preset: nitroPreset,
     alias: {
         '~': path.join(__dirname, './src'),

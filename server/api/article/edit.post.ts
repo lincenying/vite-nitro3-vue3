@@ -1,52 +1,37 @@
-import type { Article, InsertSucces } from '~server/types'
+import type { Article } from '~server/types'
 import { UTC2Date } from '@lincy/utils'
 import { eq } from 'drizzle-orm'
-import { defineEventHandler, HTTPError, readBody } from 'h3'
+import { defineEventHandler, readBody } from 'h3'
 
 import { useSqlite3Drizzle } from '~server/db/client'
 import { articles } from '~server/db/schema'
+import { fail, success } from '~server/utils/response'
 
 export default defineEventHandler(async (event) => {
-    const db = useSqlite3Drizzle()
+    const body = (await readBody<Partial<Article>>(event)) ?? {}
+    const id = Number(body.id)
+    const title = typeof body.title === 'string' ? body.title.trim() : ''
+    const content = typeof body.content === 'string' ? body.content.trim() : ''
+    const category = typeof body.category === 'string' ? body.category.trim() : ''
 
-    const body = await readBody<Article>(event)
-
-    const { id, title, content, category } = body!
-
-    const date = UTC2Date('', 'yyyy-mm-dd hh:ii:ss')
-
-    if (!id) {
-        return new HTTPError({
-            status: 400,
-            statusMessage: 'ID不能为空',
-            data: { field: 'id' },
-        })
+    if (!Number.isInteger(id) || id <= 0) {
+        return fail(400, 'ID不能为空')
     }
-
     if (!title || !content || !category) {
-        return new HTTPError({
-            status: 400,
-            statusMessage: '请填写标题、内容、分类',
-            data: { field: 'title, content, category' },
-        })
+        return fail(400, '请填写标题、内容、分类')
     }
 
+    const db = useSqlite3Drizzle()
+    const date = UTC2Date('', 'yyyy-mm-dd hh:ii:ss')
     const run = db.update(articles).set({
         title,
         content,
         category,
         date,
-    }).where(eq(articles.id, Number(id))).run()
+    }).where(eq(articles.id, id)).run()
 
-    const data: InsertSucces = {
+    return success({
         success: run.changes > 0,
-        lastInsertRowid: Number(run.lastInsertRowid),
         changes: run.changes,
-    }
-
-    return {
-        code: 200,
-        message: 'API is working!',
-        data,
-    }
+    })
 })

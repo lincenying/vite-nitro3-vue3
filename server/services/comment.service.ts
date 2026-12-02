@@ -1,6 +1,6 @@
 import type { CommentContentType } from '~server/db/schema'
 import { UTC2Date } from '@lincy/utils'
-import { and, asc, count, desc, eq, isNull } from 'drizzle-orm'
+import { and, asc, count, desc, eq, inArray, isNull } from 'drizzle-orm'
 import { useSqlite3Drizzle } from '~server/db/client'
 import { comments } from '~server/db/schema'
 import { buildPageResult, getOffset } from '~server/utils/pagination'
@@ -24,6 +24,28 @@ const COMMENT_TYPE_MAP: Record<string, CommentContentType> = {
  */
 export function normalizeCommentType(type: string): CommentContentType | null {
     return COMMENT_TYPE_MAP[type] ?? null
+}
+
+interface ICommentRow {
+    id: number
+    contentId: number
+    userName: string
+    avatar: string
+    date: string
+    body: string
+}
+
+/**
+ * 将评论行映射为前端结构
+ */
+function mapCommentItem(row: ICommentRow) {
+    return {
+        id: row.id,
+        article: row.contentId,
+        user: { name: row.userName, avatar: row.avatar },
+        date: row.date,
+        content: row.body,
+    }
 }
 
 /**
@@ -56,30 +78,30 @@ export function listComments(options: {
         .offset(offset)
         .all()
 
-    const list = parents.map((parent) => {
-        const children = db
+    const parentIds = parents.map(parent => parent.id)
+    const childRows = parentIds.length === 0
+        ? []
+        : db
             .select()
             .from(comments)
-            .where(eq(comments.parentId, parent.id))
+            .where(inArray(comments.parentId, parentIds))
             .orderBy(asc(comments.id))
             .all()
-            .map(child => ({
-                id: child.id,
-                article: child.contentId,
-                user: { name: child.userName, avatar: child.avatar },
-                date: child.date,
-                content: child.body,
-            }))
 
-        return {
-            id: parent.id,
-            article: parent.contentId,
-            user: { name: parent.userName, avatar: parent.avatar },
-            date: parent.date,
-            content: parent.body,
-            children,
+    const childrenByParent = new Map<number, ReturnType<typeof mapCommentItem>[]>()
+    for (const child of childRows) {
+        if (child.parentId == null) {
+            continue
         }
-    })
+        const siblings = childrenByParent.get(child.parentId) ?? []
+        siblings.push(mapCommentItem(child))
+        childrenByParent.set(child.parentId, siblings)
+    }
+
+    const list = parents.map(parent => ({
+        ...mapCommentItem(parent),
+        children: childrenByParent.get(parent.id) ?? [],
+    }))
 
     return buildPageResult({ list, total, page, pageSize })
 }

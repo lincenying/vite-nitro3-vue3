@@ -29,3 +29,39 @@ export function getArticleById(id: number) {
     const row = db.select().from(articles).where(eq(articles.id, id)).get()
     return row ? mapArticleRow(row) : null
 }
+
+/**
+ * 侧栏推荐文章（按浏览量）
+ */
+export function listArticleRecommend(limit = 4) {
+    const db = useSqlite3Drizzle()
+    return db
+        .select({
+            id: articles.id,
+            date: articles.date,
+            title: articles.title,
+        })
+        .from(articles)
+        .orderBy(desc(articles.views))
+        .limit(limit)
+        .all()
+        .map(row => ({
+            id: row.id,
+            date: row.date ?? '',
+            title: row.title ?? '',
+        }))
+}
+
+/**
+ * 相关推荐文章（按浏览量）
+ */
+export function listArticleRelated(limit = 10) {
+    const db = useSqlite3Drizzle()
+    return db
+        .select()
+        .from(articles)
+        .orderBy(desc(articles.views))
+        .limit(limit)
+        .all()
+        .map(mapArticleRow)
+}

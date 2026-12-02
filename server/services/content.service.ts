@@ -1,5 +1,5 @@
 import type { cases, faqs, news } from '~server/db/schema'
-import { and, count, desc, eq, like } from 'drizzle-orm'
+import { and, count, desc, eq, sql } from 'drizzle-orm'
 import { useSqlite3Drizzle } from '~server/db/client'
 import { products } from '~server/db/schema'
 import { buildPageResult, getOffset } from '~server/utils/pagination'
@@ -31,6 +31,32 @@ interface IContentRow {
 }
 
 type ContentTable = typeof news | typeof cases | typeof faqs | typeof products
+
+/**
+ * 解析库存的 JSON 字符串数组，非法内容按空数组处理
+ */
+function parseStringArray(value: string | null): string[] {
+    if (!value) {
+        return []
+    }
+    try {
+        const parsed: unknown = JSON.parse(value)
+        if (!Array.isArray(parsed)) {
+            return []
+        }
+        return parsed.filter((item): item is string => typeof item === 'string')
+    }
+    catch {
+        return []
+    }
+}
+
+/**
+ * 转义 LIKE 通配符，避免用户输入被当成 % / _
+ */
+function escapeLike(value: string): string {
+    return value.replace(/[\\%_]/g, char => `\\${char}`)
+}
 
 /**
  * 将数据库行映射为详情响应
@@ -179,7 +205,8 @@ export function getProductList(options: {
         }
     }
     if (tag) {
-        conditions.push(like(products.tags, `%${tag}%`))
+        const pattern = `%${escapeLike(tag)}%`
+        conditions.push(sql`${products.tags} LIKE ${pattern} ESCAPE '\\'`)
     }
 
     const whereClause = conditions.length > 0 ? and(...conditions) : undefined
@@ -211,7 +238,7 @@ export function getProductList(options: {
         imgUrl: row.imgUrl,
         title: row.title,
         date: row.date,
-        tag: JSON.parse(row.tags || '[]') as string[],
+        tag: parseStringArray(row.tags),
     }))
 
     return buildPageResult({ list, total, page, pageSize })

@@ -1,3 +1,14 @@
+## 2026-12-22 15:14:36
+
+### 补上文章和 FAQ 详情页的侧栏推荐请求
+
+- 文章详情 `asyncData` 增加 `articleStore.getRecommend`
+- FAQ 详情 `asyncData` 增加 `faqsStore.getRecommend`
+
+**Commit:** fix: 补请求文章和 FAQ 详情页侧栏推荐
+
+---
+
 ## 2026-12-22 14:53:32
 
 ### 将 Nitro storage 配置迁移为 kv

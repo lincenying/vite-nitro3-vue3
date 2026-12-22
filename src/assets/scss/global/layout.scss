@@ -29,7 +29,6 @@ $header-menu-breakpoint: 820px;
 
 .menu-wrap {
     &--desktop {
-
         @media (max-width: #{$header-menu-breakpoint - 1px}) {
             display: none !important;
         }
@@ -178,5 +177,6 @@ $page-layout-breakpoint: 960px;
 
 .detail-meta {
     flex-wrap: wrap;
-    gap: 8px 20px;
+
+    // gap: 8px 20px;
 }

@@ -61,6 +61,7 @@ defineOptions({
         return Promise.all([
             faqsStore.getDetail(id as string, api),
             faqsStore.getRelatedRecom(api),
+            faqsStore.getRecommend(api),
             productStore.getRecommend(api),
             newsStore.getRecommend(api),
             commentStore.getComment({ type: 'faqs', id: id as string, page: 1 }, api),

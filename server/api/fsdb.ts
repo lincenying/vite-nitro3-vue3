@@ -1,8 +1,8 @@
 import { defineEventHandler } from 'h3'
-import { useStorage } from 'nitro/storage'
+import { useKV } from 'nitro/kv'
 
 export default defineEventHandler(async (_event) => {
-    const dataStorage = useStorage('fsdb')
+    const dataStorage = useKV('fsdb')
     await dataStorage.setItem('test', 'works')
     const test = await dataStorage.getItem('test')
     await dataStorage.setItem('test2', 'works2')

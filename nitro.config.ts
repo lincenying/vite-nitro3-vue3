@@ -43,8 +43,8 @@ export default defineConfig({
         '/api/archive/lists': { swr: 300 },
         '/api/article/related-recom': { swr: 600 },
     },
-    // 开启本地文件K/V存储
-    storage: {
+    // 开启本地文件 KV 存储
+    kv: {
         fsdb: {
             driver: 'fs',
             // 相对项目根目录

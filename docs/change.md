@@ -1,3 +1,25 @@
+## 2026-12-22 14:53:32
+
+### 将 Nitro storage 配置迁移为 kv
+
+- `nitro.config.ts` 把已弃用的 `storage` 改为 `kv`
+- `/api/fsdb` 改为从 `nitro/kv` 导入 `useKV`
+
+**Commit:** fix: 将 Nitro storage 配置迁移为 kv
+
+---
+
+## 2026-12-22 14:45:04
+
+### 用 overrides 替换已弃用的 peerDependencyRules
+
+- 删除 `pnpm-workspace.yaml` 中的 `peerDependencyRules.ignoreMissing`
+- 改为 `overrides` 的 `"sass:peer": "-"`，去掉依赖声明的 `sass` 对等依赖
+
+**Commit:** chore: 用 overrides 替换已弃用的 peerDependencyRules
+
+---
+
 ## 2026-12-02 16:13:00
 
 ### 优化评论查询、产品标签解析与文章接口
